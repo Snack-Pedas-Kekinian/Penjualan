@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snack Pedas Kekinian - Mutiara Putri Saragih</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo-container">
+            <img src="logo.png" alt="Logo Snack Pedas" class="site-logo">
+            <div class="logo-text">Snack<span>Pedas.</span></div>
+        </div>
+        <div class="nav-right">
+            <a href="index.html">Home</a>
+            <a href="cekout.html" class="cart-btn">
+                <i class="fas fa-shopping-bag"></i>
+                <span id="cart-count">0</span>
+            </a>
+        </div>
+        <div class="nav-right">
+    <a href="index.html">Home</a>
+    <a href="riwayat.html">Riwayat</a> <a href="cekout.html" class="cart-btn">
+        <i class="fas fa-shopping-bag"></i>
+        <span id="cart-count">0</span>
+    </a>
+</div>
+    </nav>
+    
+    <header class="hero">
+        <div class="hero-card">
+            <img src="logo.png" alt="Logo" class="hero-logo">
+            <h1>Cemilan Pedas <br>Bikin Nagih.</h1>
+            <p>Rasakan sensasi pedas autentik dari berbagai pilihan snack terbaik!</p>
+            <a href="#products" class="btn-primary">Lihat Varian Rasa</a>
+        </div>
+    </header>
+
+    <section id="products" class="products">
+        <div class="section-title">
+            <h2>Katalog Produk</h2>
+            <p>Setiap kenaikan level pedas, harga bertambah Rp 1.000</p>
+        </div>
+        
+        <div class="product-grid">
+            <div class="product-card" data-name="Keripik Ubi Pedas" data-baseprice="15000">
+                <div class="img-container"><img src="singkong.jpg"></div>
+                <h3>Keripik Ubi Pedas</h3>
+                <div class="card-footer">
+                    <span class="display-price">Rp 15.000</span>
+                    <select class="level-select" onchange="updatePrice(this)">
+                        <option value="0">Level 1 (+0)</option>
+                        <option value="1000">Level 2 (+1rb)</option>
+                        <option value="2000">Level 3 (+2rb)</option>
+                        <option value="3000">Level 4 (+3rb)</option>
+                        <option value="4000">Level 5 (+4rb)</option>
+                    </select>
+                </div>
+                <button class="add-btn" onclick="addToCart(this)">Tambah ke Keranjang</button>
+            </div>
+
+            <div class="product-card" data-name="Basreng Pedas" data-baseprice="18000">
+                <div class="img-container"><img src="basreng.jpg"></div>
+                <h3>Basreng Pedas</h3>
+                <div class="card-footer">
+                    <span class="display-price">Rp 18.000</span>
+                    <select class="level-select" onchange="updatePrice(this)">
+                        <option value="0">Level 1</option>
+                        <option value="1000">Level 2</option>
+                        <option value="2000">Level 3</option>
+                        <option value="3000">Level 4</option>
+                        <option value="4000">Level 5</option>
+                    </select>
+                </div>
+                <button class="add-btn" onclick="addToCart(this)">Tambah ke Keranjang</button>
+            </div>
+
+            <div class="product-card" data-name="Opak Pedas" data-baseprice="12000">
+                <div class="img-container"><img src="opak.jpg"></div>
+                <h3>Opak Pedas</h3>
+                <div class="card-footer">
+                    <span class="display-price">Rp 12.000</span>
+                    <select class="level-select" onchange="updatePrice(this)">
+                        <option value="0">Level 1</option>
+                        <option value="1000">Level 2</option>
+                        <option value="2000">Level 3</option>
+                        <option value="3000">Level 4</option>
+                        <option value="4000">Level 5</option>
+                    </select>
+                </div>
+                <button class="add-btn" onclick="addToCart(this)">Tambah ke Keranjang</button>
+            </div>
+
+            <div class="product-card" data-name="Makaroni Pedas" data-baseprice="15000">
+                <div class="img-container"><img src="makaroni.jpg"></div>
+                <h3>Makaroni Pedas</h3>
+                <div class="card-footer">
+                    <span class="display-price">Rp 15.000</span>
+                    <select class="level-select" onchange="updatePrice(this)">
+                        <option value="0">Level 1</option>
+                        <option value="1000">Level 2</option>
+                        <option value="2000">Level 3</option>
+                        <option value="3000">Level 4</option>
+                        <option value="4000">Level 5</option>
+                    </select>
+                </div>
+                <button class="add-btn" onclick="addToCart(this)">Tambah ke Keranjang</button>
+            </div>
+
+            <div class="product-card" data-name="Stik Pedas" data-baseprice="13000">
+                <div class="img-container"><img src="stik.jpg"></div>
+                <h3>Stik Pedas</h3>
+                <div class="card-footer">
+                    <span class="display-price">Rp 13.000</span>
+                    <select class="level-select" onchange="updatePrice(this)">
+                        <option value="0">Level 1</option>
+                        <option value="1000">Level 2</option>
+                        <option value="2000">Level 3</option>
+                        <option value="3000">Level 4</option>
+                        <option value="4000">Level 5</option>
+                    </select>
+                </div>
+                <button class="add-btn" onclick="addToCart(this)">Tambah ke Keranjang</button>
+            </div>
+
+            <div class="product-card" data-name="Emping Pedas" data-baseprice="18000">
+                <div class="img-container"><img src="emping.jpg"></div>
+                <h3>Emping Pedas</h3>
+                <div class="card-footer">
+                    <span class="display-price">Rp 18.000</span>
+                    <select class="level-select" onchange="updatePrice(this)">
+                        <option value="0">Level 1</option>
+                        <option value="1000">Level 2</option>
+                        <option value="2000">Level 3</option>
+                        <option value="3000">Level 4</option>
+                        <option value="4000">Level 5</option>
+                    </select>
+                </div>
+                <button class="add-btn" onclick="addToCart(this)">Tambah ke Keranjang</button>
+            </div>
+
+            <div class="product-card" data-name="Mie Gulung Pedas" data-baseprice="15000">
+                <div class="img-container"><img src="miegulung.jpg"></div>
+                <h3>Mie Gulung Pedas</h3>
+                <div class="card-footer">
+                    <span class="display-price">Rp 15.000</span>
+                    <select class="level-select" onchange="updatePrice(this)">
+                        <option value="0">Level 1</option>
+                        <option value="1000">Level 2</option>
+                        <option value="2000">Level 3</option>
+                        <option value="3000">Level 4</option>
+                        <option value="4000">Level 5</option>
+                    </select>
+                </div>
+                <button class="add-btn" onclick="addToCart(this)">Tambah ke Keranjang</button>
+            </div>
+
+             <div class="product-card" data-name="Mie lidi Pedas" data-baseprice="18000">
+                <div class="img-container"><img src="mielidi.jpg"></div>
+                <h3>Mie Lidi Pedas</h3>
+                <div class="card-footer">
+                    <span class="display-price">Rp 18.000</span>
+                    <select class="level-select" onchange="updatePrice(this)">
+                        <option value="0">Level 1</option>
+                        <option value="1000">Level 2</option>
+                        <option value="2000">Level 3</option>
+                        <option value="3000">Level 4</option>
+                        <option value="4000">Level 5</option>
+                    </select>
+                </div>
+                <button class="add-btn" onclick="addToCart(this)">Tambah ke Keranjang</button>
+            </div>
+
+             <div class="product-card" data-name="Keripik Seblak Pedas" data-baseprice="17000">
+                <div class="img-container"><img src="keripikseblak.jpg"></div>
+                <h3>Keripik Seblak Pedas</h3>
+                <div class="card-footer">
+                    <span class="display-price">Rp 18.000</span>
+                    <select class="level-select" onchange="updatePrice(this)">
+                        <option value="0">Level 1</option>
+                        <option value="1000">Level 2</option>
+                        <option value="2000">Level 3</option>
+                        <option value="3000">Level 4</option>
+                        <option value="4000">Level 5</option>
+                    </select>
+                </div>
+                <button class="add-btn" onclick="addToCart(this)">Tambah ke Keranjang</button>
+            </div>
+
+             <div class="product-card" data-name="Siomay Kering Pedas" data-baseprice="16000">
+                <div class="img-container"><img src="siomaykering.jpg"></div>
+                <h3>Siomay Kering Pedas</h3>
+                <div class="card-footer">
+                    <span class="display-price">Rp 16.000</span>
+                    <select class="level-select" onchange="updatePrice(this)">
+                        <option value="0">Level 1</option>
+                        <option value="1000">Level 2</option>
+                        <option value="2000">Level 3</option>
+                        <option value="3000">Level 4</option>
+                        <option value="4000">Level 5</option>
+                    </select>
+                </div>
+                <button class="add-btn" onclick="addToCart(this)">Tambah ke Keranjang</button>
+            </div>
+
+             <div class="product-card" data-name="Lumpia Kering Pedas" data-baseprice="18000">
+                <div class="img-container"><img src="lumpiakering.jpg"></div>
+                <h3>Lumpia Kering Pedas</h3>
+                <div class="card-footer">
+                    <span class="display-price">Rp 18.000</span>
+                    <select class="level-select" onchange="updatePrice(this)">
+                        <option value="0">Level 1</option>
+                        <option value="1000">Level 2</option>
+                        <option value="2000">Level 3</option>
+                        <option value="3000">Level 4</option>
+                        <option value="4000">Level 5</option>
+                    </select>
+                </div>
+                <button class="add-btn" onclick="addToCart(this)">Tambah ke Keranjang</button>
+            </div>
+        </div>
+    </section>
+
+   <footer>
+    <div class="footer-container">
+        <div class="footer-box">
+            <h4>Tentang Snack Pedas Kekinian</h4>
+            <p><strong>Owner:</strong> Mutiara Putri Saragih</p>
+            <p>Snack lokal kualitas premium.</p>
+        </div>
+
+        <div class="footer-box">
+            <h4>Lokasi Galeri</h4>
+            <p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Perumahan+Graha+Batu+Indah+Namorambe" target="_blank" class="contact-link">
+                    📍 Perumahan Graha Batu Indah<br>
+                    Namorambe, Deli Serdang<br>
+                    Sumatera Utara
+                </a>
+            </p>
+        </div>
+
+        <div class="footer-box">
+            <h4>Hubungi Kami</h4>
+            <p>📞 WhatsApp: <a href="https://wa.me/6283190075606" target="_blank" class="contact-link">0831-9007-5606</a></p>
+            <p>📧 Email: <a href="mailto:snackpedaskekinian@gmail.com" class="contact-link">snackpedaskekinian@gmail.com</a></p>
+            <p>⏰ Jam Operasional: 08:00 - 21:00 WIB</p>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 SnackPedasKekinian. All Rights Reserved. | Created by Mutiara Putri Saragih (22221023)</p>
+    </div>
+</footer>
+        
+        
+
+    <script>
+        function updatePrice(select) {
+            const card = select.closest('.product-card');
+            const total = parseInt(card.dataset.baseprice) + parseInt(select.value);
+            card.querySelector('.display-price').innerText = "Rp " + total.toLocaleString();
+        }
+
+        function addToCart(btn) {
+            const card = btn.closest('.product-card');
+            const select = card.querySelector('.level-select');
+            const name = card.dataset.name;
+            const price = parseInt(card.dataset.baseprice) + parseInt(select.value);
+            const levelText = select.options[select.selectedIndex].text.split(' (')[0];
+            
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            cart.push({ name, price, level: levelText });
+            localStorage.setItem('cart', JSON.stringify(cart));
+            
+            document.getElementById('cart-count').innerText = cart.length;
+            btn.innerHTML = '✅ Berhasil!';
+            setTimeout(() => btn.innerHTML = 'Tambah ke Keranjang', 1000);
+        }
+    </script>
+</body>
+</html>

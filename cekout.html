@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Snack Pedas</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <nav class="navbar">
+        <div class="logo-container">
+            <img src="logo.png" alt="Logo" class="site-logo">
+            <div class="logo-text">Snack<span>Pedas.</span></div>
+        </div>
+        <a href="index.html" class="back-link">Kembali Belanja</a>
+    </nav>
+
+    <main class="checkout-page">
+        <div class="checkout-box">
+            <h2>Ringkasan Belanja</h2>
+            <div id="cart-items-list"></div>
+            <div class="total-row">
+                <span>Total Bayar:</span>
+                <span id="final-price">Rp 0</span>
+            </div>
+            <div class="input-group">
+                <input type="text" id="wa-name" placeholder="Nama Lengkap">
+                <textarea id="wa-address" placeholder="Alamat Lengkap Pengiriman"></textarea>
+            </div>
+            <button class="btn-wa" onclick="orderWhatsApp()">Pesan via WhatsApp</button>
+            <button class="btn-clear" onclick="localStorage.removeItem('cart'); location.reload();">Kosongkan Keranjang</button>
+        </div>
+    </main>
+
+    <script>
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        const listDiv = document.getElementById('cart-items-list');
+        let total = 0;
+
+        cart.forEach(item => {
+            total += item.price;
+            listDiv.innerHTML += `<div class="item"><span>${item.name} (${item.level})</span><span>Rp ${item.price.toLocaleString()}</span></div>`;
+        });
+        document.getElementById('final-price').innerText = "Rp " + total.toLocaleString();
+
+
+        function orderWhatsApp() {
+          const name = document.getElementById('wa-name').value;
+             const addr = document.getElementById('wa-address').value;
+    
+                if(!name || !addr) return alert("Mohon lengkapi data!");
+
+    // 1. Ambil data pesanan saat ini
+     const orderData = {
+        customerName: name,
+        address: addr,
+        items: cart,
+        totalPrice: total,
+        date: new Date().toLocaleString('id-ID')
+    };
+
+    // 2. Simpan ke Riwayat (LocalStorage)
+    let history = JSON.parse(localStorage.getItem('orderHistory')) || [];
+    history.push(orderData);
+    localStorage.setItem('orderHistory', JSON.stringify(history));
+
+    // 3. Susun pesan WhatsApp
+    let msg = `Halo Admin Snack Pedas!\nSaya *${name}* ingin memesan:\n\n`;
+    cart.forEach((item, i) => msg += `${i+1}. ${item.name} - ${item.level} (Rp${item.price.toLocaleString()})\n`);
+    msg += `\n*Total Bayar: Rp${total.toLocaleString()}*\n\n*Alamat Kirim:* ${addr}`;
+    
+    const phone = "6283190075606"; 
+    window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
+
+    // Kosongkan keranjang setelah pesan
+    localStorage.removeItem('cart');
+    alert("Pesanan disimpan di riwayat & beralih ke WhatsApp");
+    location.href = "index.html"; // Kembali ke home
+}
+
+    </script>
+</body>
+</html>
